@@ -17,7 +17,7 @@ Python, Flask, MySQL, procedimientos almacenados.
 4. Arranca: `python app.py`
 5. Prueba:
    `Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5000/asistencia -ContentType "application/json" -Body '{"persona_id":1}'`
+6. Genera el reporte diario en Excel: python reporte.py
 
 ## Próximos pasos
-- Robot en Python que genere un reporte diario en Excel.
 - Reconocimiento facial con cámara.

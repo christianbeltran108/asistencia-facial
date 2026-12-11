@@ -21,4 +21,18 @@ BEGIN
   INSERT INTO asistencias (persona_id, fecha_hora)
   VALUES (p_persona_id, NOW());
 END //
+
+DROP PROCEDURE IF EXISTS reporte_asistencias;
+
+DELIMITER //
+CREATE PROCEDURE reporte_asistencias(IN p_dia DATE)
+BEGIN
+  SELECT p.nombre, a.fecha_hora
+  FROM asistencias a
+  JOIN personas p ON p.id = a.persona_id
+  WHERE a.fecha_hora >= p_dia
+    AND a.fecha_hora <  p_dia + INTERVAL 1 DAY
+  ORDER BY a.fecha_hora;
+END //
+
 DELIMITER ;
