@@ -6,8 +6,7 @@ load_dotenv()  # carga DB_PASSWORD desde .env (si existe)
 
 
 def conectar():
-    """Devuelve una conexión nueva a la base de datos 'asistencia'.
-    Quien la use debe cerrarla con conn.close() al terminar."""
+    # Devuelve una conexión nueva a la base de datos 'asistencia'
     return mysql.connector.connect(
         host="127.0.0.1",
         user="root",
