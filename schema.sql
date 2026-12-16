@@ -35,6 +35,15 @@ BEGIN
 END ;;
 DELIMITER ;
 DELIMITER ;;
+DROP PROCEDURE IF EXISTS `obtener_rostros` ;;
+CREATE PROCEDURE `obtener_rostros`()
+BEGIN
+  SELECT r.persona_id, p.nombre, r.embedding
+  FROM rostros r
+  JOIN personas p ON p.id = r.persona_id;
+END ;;
+DELIMITER ;
+DELIMITER ;;
 DROP PROCEDURE IF EXISTS `registrar_asistencia` ;;
 CREATE PROCEDURE `registrar_asistencia`(IN p_persona_id INT)
 BEGIN
